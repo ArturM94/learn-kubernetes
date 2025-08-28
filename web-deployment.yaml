@@ -11,7 +11,7 @@ metadata:
     app: synergychat-web
   name: synergychat-web
   namespace: default
-  resourceVersion: "2616"
+  resourceVersion: "13388"
   uid: 28883fee-2dd5-4199-9e6e-938b06f15d63
 spec:
   progressDeadlineSeconds: 600
@@ -38,6 +38,9 @@ spec:
         resources: {}
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
+        envFrom:
+        - configMapRef:
+            name: synergychat-web-configmap
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -52,8 +55,8 @@ status:
     reason: NewReplicaSetAvailable
     status: "True"
     type: Progressing
-  - lastTransitionTime: "2025-08-13T20:38:51Z"
-    lastUpdateTime: "2025-08-13T20:38:51Z"
+  - lastTransitionTime: "2025-08-28T19:00:48Z"
+    lastUpdateTime: "2025-08-28T19:00:48Z"
     message: Deployment has minimum availability.
     reason: MinimumReplicasAvailable
     status: "True"
